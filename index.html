@@ -4,16 +4,251 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>كنيسة مركز الحياة العربية - Life Center Arabic Church</title>
-    
-    <!-- الأيقونة الخاصة بالموقع -->
+
+    <!-- الأيقونة والخطوط والأيقونات -->
     <link rel="icon" type="image/png" href="favicon.png">
-    
-    <!-- ملف التصميم الخارجي والخطوط والأيقونات -->
-    <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100dvh;
+            overflow-x: hidden;
+            background-color: #0b0b0b;
+            color: #ffffff;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 28px 18px;
+            position: relative;
+        }
+
+        /* الخلفية المتحركة */
+        .bg-slideshow {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .bg-slide {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0;
+            animation: welcomeSlideAnimation 18s infinite;
+        }
+
+        .bg-slide:nth-child(1) {
+            background-image: url('church1.jpg');
+            animation-delay: 0s;
+        }
+
+        .bg-slide:nth-child(2) {
+            background-image: url('church2.jpg');
+            animation-delay: 6s;
+        }
+
+        .bg-slide:nth-child(3) {
+            background-image: url('church3.jpg');
+            animation-delay: 12s;
+        }
+
+        @keyframes welcomeSlideAnimation {
+            0% { opacity: 0; transform: scale(1); }
+            10% { opacity: 1; }
+            33% { opacity: 1; }
+            43% { opacity: 0; transform: scale(1.05); }
+            100% { opacity: 0; }
+        }
+
+        .overlay {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.65);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* المحتوى الترحيبي */
+        .welcome-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            width: 100%;
+            max-width: 520px;
+            position: relative;
+            z-index: 2;
+            margin: auto;
+        }
+
+        .welcome-logo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 120px;
+            height: 120px;
+            margin-bottom: 18px;
+            flex-shrink: 0;
+        }
+
+        .welcome-logo img {
+            width: 115px !important;
+            height: 115px !important;
+            max-width: 115px !important;
+            max-height: 115px !important;
+            object-fit: contain !important;
+            display: block !important;
+            mix-blend-mode: screen;
+            filter: drop-shadow(0 0 15px rgba(77, 175, 247, 0.75));
+            animation: welcomeFloatLogo 4s ease-in-out infinite;
+        }
+
+        @keyframes welcomeFloatLogo {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-7px); }
+        }
+
+        .welcome-content h1 {
+            font-size: 2rem;
+            line-height: 1.35;
+            margin-bottom: 6px;
+            color: #ffffff;
+            font-weight: 700;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+        }
+
+        .welcome-content h2 {
+            font-size: 1.12rem;
+            line-height: 1.4;
+            color: #d4d4d4;
+            margin-bottom: 18px;
+            font-weight: 400;
+            direction: ltr;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+        }
+
+        .welcome-content p {
+            color: #e5e5e5;
+            font-size: 0.98rem;
+            line-height: 1.75;
+            margin-bottom: 28px;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+        }
+
+        .lang-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            width: 100%;
+            max-width: 320px;
+        }
+
+        .lang-btn {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 20px;
+            border-radius: 12px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        .btn-ar {
+            background: rgba(37, 99, 235, 0.92);
+            color: #ffffff;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+        }
+
+        .btn-ar:hover {
+            background: rgba(29, 78, 216, 1);
+            transform: translateY(-2px);
+        }
+
+        .btn-en {
+            background: rgba(22, 22, 22, 0.85);
+            color: #ffffff;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .btn-en:hover {
+            background: rgba(40, 40, 40, 0.95);
+            transform: translateY(-2px);
+        }
+
+        /* تجاوب الهواتف النقالة */
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 14px;
+            }
+
+            .welcome-logo {
+                width: 96px;
+                height: 96px;
+                margin-bottom: 14px;
+            }
+
+            .welcome-logo img {
+                width: 92px !important;
+                height: 92px !important;
+                max-width: 92px !important;
+                max-height: 92px !important;
+            }
+
+            .welcome-content h1 {
+                font-size: 1.55rem;
+            }
+
+            .welcome-content h2 {
+                font-size: 1rem;
+                margin-bottom: 14px;
+            }
+
+            .welcome-content p {
+                font-size: 0.92rem;
+                margin-bottom: 22px;
+            }
+
+            .lang-buttons {
+                max-width: 100%;
+            }
+
+            .lang-btn {
+                padding: 13px 16px;
+                font-size: 1rem;
+            }
+        }
+    </style>
 </head>
-<body class="welcome-page">
+<body>
 
     <!-- خلفية الصور المتحركة -->
     <div class="bg-slideshow">
@@ -21,7 +256,7 @@
         <div class="bg-slide"></div>
         <div class="bg-slide"></div>
     </div>
-    
+
     <!-- طبقة التعتيم الخفيفة لإبراز النصوص -->
     <div class="overlay"></div>
 
@@ -30,10 +265,10 @@
         <div class="welcome-logo">
             <img src="chrch Logo.png" alt="LCAC Logo">
         </div>
-        
+
         <h1>كنيسة مركز الحياة العربية</h1>
         <h2>Life Center Arabic Church</h2>
-        
+
         <p>
             يرجى اختيار اللغة للمتابعة<br>Please choose your preferred language
         </p>
@@ -42,7 +277,7 @@
             <a href="ar.html" class="lang-btn btn-ar">
                 <i class="fas fa-globe-americas"></i> الدخول بالعربية
             </a>
-            
+
             <a href="en.html" class="lang-btn btn-en">
                 <i class="fas fa-globe"></i> English Site
             </a>
