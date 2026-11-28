@@ -1,106 +1,99 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
-    <link rel="icon" type="image/png" href="favicon.png">
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">          
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Life Center Arabic Church - LCAC</title>
+
+    <!-- Icon, Stylesheet & Fonts -->
+    <link rel="icon" type="image/png" href="favicon.png">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
-    <style>
-        * { box-sizing: border-box; }
-        body { margin: 0; font-family: 'Cairo', sans-serif; color: #ffffff; background: transparent !important; }
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
 
-        /* صور الخلفية المتحركة */
-        .en-bg-slideshow { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -2; overflow: hidden; }
-        .en-slide { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-size: cover; background-position: center; opacity: 0; animation: enSlideAnimation 30s infinite; }
+    <style>
+        *, *::before, *::after {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Cairo', sans-serif;
+            color: #ffffff;
+            background: transparent !important;
+            padding-top: var(--header-height);
+        }
+
+        /* Background Slideshow */
+        .en-bg-slideshow {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .en-slide {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0;
+            animation: enSlideAnimation 30s infinite;
+        }
+
         .en-slide:nth-child(1) { background-image: url('church4.jpg'); animation-delay: 0s; }
         .en-slide:nth-child(2) { background-image: url('church5.jpg'); animation-delay: 6s; }
         .en-slide:nth-child(3) { background-image: url('church6.jpg'); animation-delay: 12s; }
         .en-slide:nth-child(4) { background-image: url('church7.jpg'); animation-delay: 18s; }
         .en-slide:nth-child(5) { background-image: url('church8.jpg'); animation-delay: 24s; }
-        @keyframes enSlideAnimation { 0% { opacity: 0; transform: scale(1); } 8% { opacity: 1; } 24% { opacity: 1; } 32% { opacity: 0; transform: scale(1.05); } 100% { opacity: 0; } }
-        
-        /* طبقة التعتيم */
-        .en-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.4); z-index: -1; }
 
-        /* الهيدر وقائمة التنقل */
-        header {
-            background: rgba(11, 11, 11, 0.95);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
+        @keyframes enSlideAnimation {
+            0% { opacity: 0; transform: scale(1); }
+            8% { opacity: 1; }
+            24% { opacity: 1; }
+            32% { opacity: 0; transform: scale(1.05); }
+            100% { opacity: 0; }
         }
-        .nav-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+
+        .en-overlay {
+            position: fixed;
+            inset: 0;
             width: 100%;
-            max-width: 1300px;
-            margin: 0 auto;
-            padding: 15px 30px;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Translation Notice Banner */
+        .service-translation-banner {
+            background: rgba(15, 15, 15, 0.72);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(212, 175, 55, 0.55);
+            border-radius: 18px;
+            padding: 16px 22px;
+            max-width: 820px;
+            margin: 24px auto 10px auto;
+            width: calc(100% - 32px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+            text-align: center;
             direction: ltr;
         }
-        .logo a { 
-            display: flex; 
-            align-items: center; 
-            gap: 10px; 
-            text-decoration: none; 
-            color: #ffffff !important; 
-            font-weight: bold; 
-            font-size: 1rem; 
-            text-shadow: 0 2px 6px rgba(0,0,0,0.8); 
-        }
 
-        /* حماية أبعاد الشعار في شريط التنقل */
-        .logo img {
-            height: 38px !important;
-            width: auto !important;
-            max-height: 38px !important;
-            max-width: 150px !important;
-            min-height: 38px !important;
-            object-fit: contain !important;
-            display: block !important;
-        }
-        
-        #menu-toggle { display: none; background: none; border: none; color: #fff; font-size: 1.5rem; cursor: pointer; text-shadow: 0 2px 6px rgba(0,0,0,0.8); }
-        
-        #nav-menu ul {
-            display: flex;
-            list-style: none;
-            gap: 16px;
-            align-items: center;
-            margin: 0;
-            padding: 0;
-        }
-        #nav-menu ul li a { font-size: 0.9rem; white-space: nowrap; text-decoration: none; color: #ffffff !important; text-shadow: 0 2px 6px rgba(0,0,0,0.8); transition: color 0.2s; }
-        #nav-menu ul li a:hover { color: #38bdf8 !important; }
-
-        /* صندوق الملاحظة */
-        .service-translation-banner {
-            background: rgba(0, 0, 0, 0.35);
-            backdrop-filter: blur(8px);
-            border: 2px solid rgba(212, 175, 55, 0.6);
-            border-radius: 20px;
-            padding: 18px 25px;
-            max-width: 800px;
-            margin: 20px auto;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            text-align: center;
-            direction: ltr !important;
-        }
         .banner-content-wrapper {
             display: flex;
             flex-direction: column;
             align-items: center;
             gap: 8px;
         }
+
         .banner-main-text {
             display: flex;
             align-items: center;
@@ -108,134 +101,293 @@
             gap: 12px;
             flex-wrap: wrap;
         }
+
         .lang-badge.arabic {
-            background: rgba(59, 130, 246, 0.85);
-            color: #ffffff !important;
-            padding: 5px 15px;
+            background: rgba(59, 130, 246, 0.9);
+            color: #ffffff;
+            padding: 4px 14px;
             border-radius: 20px;
             font-weight: 700;
-            font-size: 0.9rem;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+            font-size: 0.88rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
         }
-        .divider { color: rgba(255, 255, 255, 0.7); font-weight: bold; }
+
+        .divider {
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 700;
+        }
+
         .translation-note {
-            color: #38bdf8 !important;
+            color: #38bdf8;
             font-weight: 700;
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            font-size: 1rem;
-            text-shadow: 0 2px 5px rgba(0,0,0,0.8);
+            font-size: 0.98rem;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.85);
         }
+
         .banner-sub-text {
-            color: #ffffff !important;
+            color: #ffffff;
             font-size: 0.92rem;
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 6px;
-            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            border-top: 1px solid rgba(255, 255, 255, 0.16);
             padding-top: 8px;
             width: 100%;
-            text-shadow: 0 2px 5px rgba(0,0,0,0.8);
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.85);
         }
-        .banner-sub-text i { color: #d4af37 !important; }
-        .highlight-en { color: #ffd43b !important; font-weight: 700; }
 
-        /* قسم الهيرو */
-        .hero {
-            padding: 40px 20px 50px 20px;
+        .banner-sub-text i {
+            color: #d4af37;
+        }
+
+        .highlight-en {
+            color: #ffd43b;
+            font-weight: 700;
+        }
+
+        /* Hero Section */
+        .en-hero-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 72vh;
+            padding: 35px 20px 45px 20px;
             text-align: center;
-            background: transparent !important;
-        }
-        .hero-content {
-            max-width: 800px;
-            margin: 0 auto;
         }
 
-        /* حماية أبعاد الشعار الكبير في الواجهة الرئيسية */
-        .hero-content img {
-            height: 110px !important;
+        .en-hero-logo-box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 110px;
+            margin-bottom: 15px;
+        }
+
+        .en-hero-logo-box img {
+            height: 105px !important;
             width: auto !important;
-            max-height: 110px !important;
-            max-width: 300px !important;
+            max-height: 105px !important;
+            max-width: 240px !important;
             object-fit: contain !important;
-            filter: drop-shadow(0 4px 10px rgba(0,0,0,0.8));
             display: block !important;
-            margin: 0 auto 15px auto;
+            filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.85));
         }
 
-        .hero h1 { font-size: 2.8rem; margin: 10px 0; text-shadow: 0 3px 12px rgba(0,0,0,0.9); color: #ffffff !important; }
-        .hero h2 { font-size: 1.6rem; margin: 0 0 15px 0; text-shadow: 0 3px 10px rgba(0,0,0,0.9); color: #ffffff !important; }
-        .vision-text { font-size: 1.2rem; margin: 0 auto 25px auto; color: #ffffff !important; text-shadow: 0 3px 10px rgba(0,0,0,0.9); line-height: 1.6; }
-
-        .hero-buttons { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
-        .btn-main { background: #4dabf7; color: #ffffff !important; padding: 12px 28px; border-radius: 30px; text-decoration: none; font-weight: bold; box-shadow: 0 4px 15px rgba(0,0,0,0.6); }
-        .btn-outline { background: rgba(0,0,0,0.2); border: 2px solid #ffffff; color: #ffffff !important; padding: 12px 28px; border-radius: 30px; text-decoration: none; font-weight: bold; backdrop-filter: blur(4px); box-shadow: 0 4px 15px rgba(0,0,0,0.6); }
-
-        /* بطاقات الخدمات */
-        .section { padding: 50px 20px; background: transparent !important; }
-        .container { max-width: 1100px; margin: 0 auto; text-align: center; background: transparent !important; }
-        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; margin-top: 30px; }
-        
-        .service-card { 
-            background: rgba(0, 0, 0, 0.35) !important; 
-            backdrop-filter: blur(8px); 
-            border: 1px solid rgba(255, 255, 255, 0.25); 
-            padding: 30px 20px; 
-            border-radius: 16px; 
-            text-align: center; 
-            transition: all 0.3s ease; 
-            box-shadow: 0 8px 25px rgba(0,0,0,0.4); 
-            text-decoration: none !important; 
-            display: block; 
+        .en-hero-title {
+            font-size: 2.55rem;
+            font-weight: 900;
+            margin: 0 0 6px 0;
+            color: #ffffff;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.9);
         }
-        .service-card:hover { transform: translateY(-5px); border-color: rgba(77, 171, 247, 0.8); background: rgba(0, 0, 0, 0.5) !important; }
-        .service-card h3 { color: #ffffff !important; margin: 10px 0; font-size: 1.3rem; text-shadow: 0 2px 6px rgba(0,0,0,0.9); }
-        .service-card p { color: #ffffff !important; margin: 5px 0; text-shadow: 0 2px 6px rgba(0,0,0,0.9); }
-        .section h2 { text-shadow: 0 3px 10px rgba(0,0,0,0.9); }
-        .section p { text-shadow: 0 2px 8px rgba(0,0,0,0.9); }
 
-        /* نافذة الصيانة المتمركزة تماماً في المنتصف */
-        #under-construction-modal { 
-            display: none; 
-            position: fixed !important; 
-            top: 0 !important; 
-            left: 0 !important; 
-            width: 100vw !important; 
-            height: 100vh !important; 
-            background: rgba(0, 0, 0, 0.8) !important; 
-            backdrop-filter: blur(10px); 
-            z-index: 99999 !important; 
-            justify-content: center !important; 
-            align-items: center !important; 
-            margin: 0 !important;
+        .en-hero-sub {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin: 0 0 16px 0;
+            color: #d4d4d4;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
         }
-        .modal-content { 
-            background: rgba(20, 20, 20, 0.95); 
-            backdrop-filter: blur(15px); 
-            border: 1px solid rgba(77, 171, 247, 0.5); 
-            padding: 40px 30px; 
-            border-radius: 20px; 
-            text-align: center; 
-            max-width: 400px; 
-            width: 90%; 
-            box-shadow: 0 20px 50px rgba(0,0,0,0.9); 
-            margin: auto !important;
-        }
-        .modal-btn { background: #4dabf7; color: #fff; border: none; padding: 10px 25px; border-radius: 8px; font-weight: bold; cursor: pointer; margin-top: 15px; }
 
-        /* الموبايل */
-        @media (max-width: 1000px) {
-            #menu-toggle { display: block; }
-            #nav-menu { display: none; position: absolute; top: 100%; left: 0; width: 100%; background: rgba(0, 0, 0, 0.95); backdrop-filter: blur(15px); padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,0.15); box-shadow: 0 10px 25px rgba(0,0,0,0.8); }
-            #nav-menu.active { display: block; }
-            #nav-menu ul { flex-direction: column; gap: 15px; }
+        .en-vision-text {
+            font-size: 1.1rem;
+            max-width: 680px;
+            margin: 0 auto 26px auto;
+            color: #f1f5f9;
+            font-style: italic;
+            line-height: 1.7;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);
+        }
+
+        .en-hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn-main {
+            background: #4dabf7;
+            color: #ffffff;
+            padding: 11px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(77, 171, 247, 0.4);
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+
+        .btn-main:hover {
+            background: #339af0;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: rgba(0, 0, 0, 0.25);
+            border: 2px solid #ffffff;
+            color: #ffffff;
+            padding: 11px 28px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            backdrop-filter: blur(4px);
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .btn-outline:hover {
+            background: #ffffff;
+            color: #0b0b0b;
+        }
+
+        /* Service Cards */
+        .en-service-card {
+            background: rgba(15, 15, 15, 0.72) !important;
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.16) !important;
+            border-radius: 18px !important;
+            padding: 26px 20px !important;
+            text-align: center !important;
+            text-decoration: none !important;
+            display: flex !important;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease !important;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6) !important;
+        }
+
+        .en-service-card:hover {
+            transform: translateY(-6px) !important;
+            border-color: #4dabf7 !important;
+            box-shadow: 0 15px 40px rgba(77, 171, 247, 0.3) !important;
+        }
+
+        .en-service-card h3 {
+            color: #ffffff;
+            margin: 8px 0;
+            font-size: 1.22rem;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+        }
+
+        .en-service-card p {
+            color: #e2e8f0;
+            margin: 4px 0;
+            font-size: 0.96rem;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+        }
+
+        /* Maintenance Modal */
+        #under-construction-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        #under-construction-modal.open {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, rgba(30, 30, 30, 0.95), rgba(15, 15, 15, 0.98));
+            border: 1px solid rgba(77, 171, 247, 0.45);
+            padding: 40px 28px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 420px;
+            width: 100%;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
+            margin: auto;
+        }
+
+        .modal-btn {
+            background: linear-gradient(135deg, #4dabf7, #228be6);
+            color: #ffffff;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .qr-clean-img {
+            max-width: 175px;
+            width: auto;
+            height: auto;
+            border-radius: 12px;
+            border: 3px solid rgba(255, 255, 255, 0.35);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+            padding: 8px;
+            background: #ffffff;
+            display: inline-block;
+        }
+
+        /* Back to Top Button */
+        #backToTop {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #4dabf7;
+            color: #ffffff;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            box-shadow: 0 4px 15px rgba(77, 171, 247, 0.4);
+            opacity: 0;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            z-index: 998;
+            pointer-events: none;
+        }
+
+        #backToTop.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        #backToTop:hover {
+            transform: scale(1.08);
+        }
+
+        @media (max-width: 600px) {
+            .en-hero-title {
+                font-size: 1.85rem;
+            }
+
+            .en-hero-sub {
+                font-size: 1.05rem;
+            }
+
+            .en-vision-text {
+                font-size: 0.98rem;
+            }
         }
     </style>
 </head>
-<body>
+<body id="top" dir="ltr">
 
+    <!-- Background Slideshow -->
     <div class="en-bg-slideshow">
         <div class="en-slide"></div>
         <div class="en-slide"></div>
@@ -243,46 +395,47 @@
         <div class="en-slide"></div>
         <div class="en-slide"></div>
     </div>
-    
+
     <div class="en-overlay"></div>
 
-    <div id="under-construction-modal">
-        <div class="modal-content">
-            <div style="font-size: 3.5rem; color: #4dabf7; margin-bottom: 15px;"><i class="fas fa-hammer"></i></div>
-            <h3 style="color: #ffffff; margin-bottom: 10px; text-shadow: 0 2px 5px rgba(0,0,0,0.8);">Under Maintenance</h3>
-            <p style="color: #e2e8f0; margin-bottom: 20px; line-height: 1.6; text-shadow: 0 2px 5px rgba(0,0,0,0.8);">We are working on preparing the details of this service to be available soon.</p>
-            <button class="modal-btn" onclick="closeModal()">Back to Home</button>
+    <!-- Under Maintenance Modal -->
+    <div id="under-construction-modal" onclick="handleBackdropClick(event)">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div style="font-size: 3.5rem; color: #4dabf7; margin-bottom: 16px;"><i class="fas fa-hammer"></i></div>
+            <h3 style="color: #ffffff; margin-bottom: 10px; font-size: 1.45rem;">Under Maintenance</h3>
+            <p style="color: #d4d4d4; margin-bottom: 22px; line-height: 1.65;">We are working on preparing the details of this service to be available soon.</p>
+            <button type="button" class="modal-btn" onclick="closeModal()">Back to Home</button>
         </div>
     </div>
 
-    <!-- الهيدر العلوي الشفاف -->
+    <!-- Top Navigation Header -->
     <header>
-        <div class="container nav-container">
+        <div class="nav-container">
             <div class="logo">
                 <a href="en.html">
-                    <img src="chrch Logo.png" alt="LCAC Logo" style="height: 38px !important; width: auto !important; max-height: 38px !important; object-fit: contain !important; display: block !important;">
+                    <img src="chrch Logo.png" alt="LCAC Logo">
                     <span>Life Center Arabic Church</span>
                 </a>
             </div>
-            
-            <button id="menu-toggle" onclick="toggleMenu()">
+
+            <button type="button" id="menu-toggle" aria-label="Menu" onclick="toggleMenu()">
                 <i class="fas fa-bars"></i>
             </button>
 
             <nav id="nav-menu">
                 <ul>
-                    <li><a href="#services">Services</a></li>
-                    <li><a href="faith-en.html" style="color: #ffd700 !important; font-weight: bold;">Our Faith</a></li>
-                    <li><a href="conference.html" style="color: #ffea79 !important; font-weight: bold;"><i class="fas fa-star"></i> Conference</a></li>
-                    <li><a href="bible-en.pdf" target="_blank" style="color: #70b8ff !important; font-weight: bold;"><i class="fas fa-bible"></i> Holy Bible</a></li>
-                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="#services" style="color: #ffffff;">Services</a></li>
+                    <li><a href="faith-en.html" style="color: #ffd700; font-weight: 700;">Our Faith</a></li>
+                    <li><a href="conference.html" style="color: #ffd43b; font-weight: 700;"><i class="fas fa-star"></i> Conference</a></li>
+                    <li><a href="bible-en.pdf" target="_blank" rel="noopener noreferrer" style="color: #4dabf7; font-weight: 700;"><i class="fas fa-bible"></i> Holy Bible</a></li>
+                    <li><a href="#contact" style="color: #ffffff;">Contact</a></li>
                     <li>
-                        <a href="https://forms.gle/sBXa8hQtGhmyuJ7XA" target="_blank" style="background: linear-gradient(135deg, #d4af37, #aa771c); color: #ffffff !important; padding: 5px 12px; font-size: 13px; font-weight: bold; border-radius: 20px; display: inline-flex; align-items: center; gap: 4px; box-shadow: 0 2px 8px rgba(0,0,0,0.4);">
+                        <a href="https://forms.gle/sBXa8hQtGhmyuJ7XA" target="_blank" rel="noopener noreferrer" style="background: linear-gradient(135deg, #d4af37, #aa771c); color: #ffffff; padding: 6px 13px; font-size: 0.85rem; font-weight: 700; border-radius: 20px;">
                             <span>✨</span> Be Part of Us
                         </a>
                     </li>
                     <li>
-                        <a href="ar.html" style="display: inline-flex; align-items: center; gap: 5px;">
+                        <a href="ar.html" style="color: #ffffff;">
                             <i class="fas fa-globe"></i> Arabic
                         </a>
                     </li>
@@ -291,11 +444,11 @@
         </div>
     </header>
 
-    <!-- صندوق الملاحظة الشفاف والمنظم -->
+    <!-- Live Translation Notice Banner -->
     <div class="service-translation-banner">
         <div class="banner-content-wrapper">
             <div class="banner-main-text">
-                <span class="lang-badge arabic">Arabic Service</span> 
+                <span class="lang-badge arabic">Arabic Service</span>
                 <span class="divider">|</span>
                 <span class="translation-note">
                     <i class="fas fa-headphones-alt"></i> Live English Translation Available via Headphones
@@ -307,68 +460,119 @@
         </div>
     </div>
 
-    <!-- قسم الهيرو الشفاف -->
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <div style="margin-bottom: 15px;">
-                <img src="chrch Logo.png" alt="LCAC Logo" style="height: 110px !important; width: auto !important; max-height: 110px !important; object-fit: contain !important; display: block !important; margin: 0 auto;">
+    <!-- Hero Section -->
+    <section id="home" style="background: transparent;">
+        <div class="en-hero-wrapper">
+            <div class="en-hero-logo-box">
+                <img src="chrch Logo.png" alt="LCAC Logo">
             </div>
-            <h1>Life Center Arabic Church</h1>
-            <h2>LCAC</h2>
-            <p class="vision-text">
+            <h1 class="en-hero-title">Life Center Arabic Church</h1>
+            <h2 class="en-hero-sub">LCAC</h2>
+            <p class="en-vision-text">
                 "Our vision is to introduce people to Jesus Christ and help them find eternal life."
             </p>
-            <div class="hero-buttons">
+            <div class="en-hero-buttons">
                 <a href="#services" class="btn-main">Church Services</a>
                 <a href="#contact" class="btn-outline">Contact Us</a>
             </div>
         </div>
     </section>
 
-    <!-- قسم الخدمات الشفاف -->
-    <section id="services" class="section">
-        <div class="container">
-            <h2 style="font-size: 2.2rem; margin-bottom: 10px; color: #ffffff;">Services & Activities Schedule</h2>
-            <p style="color: #70b8ff; font-weight: 600; margin-bottom: 5px;">
+    <!-- Services Section -->
+    <section id="services" class="section" style="background: transparent; padding: 30px 20px 55px 20px;">
+        <div class="container" style="text-align: center;">
+            <h2 style="font-size: 2.1rem; margin-bottom: 8px; color: #ffffff; text-shadow: 0 3px 10px rgba(0, 0, 0, 0.9);">Services & Activities Schedule</h2>
+            <p style="color: #70b8ff; font-weight: 600; margin-bottom: 5px; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);">
                 <i class="fas fa-info-circle"></i> Click on any service below to learn more details
             </p>
-            <p style="color: #ffffff; margin-bottom: 30px;">You are always welcome to join us in times of worship, prayer, and the Word of God</p>
-            
-            <div class="services-grid">
-                <a href="sermons.html" class="service-card" style="border-color: #70b8ff;">
-                    <i class="fas fa-church" style="font-size: 2.2rem; color: #70b8ff; margin-bottom: 12px; filter: drop-shadow(0 2px 5px rgba(0,0,0,0.8));"></i>
+            <p style="color: #e5e5e5; margin-bottom: 28px; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);">You are always welcome to join us in times of worship, prayer, and the Word of God</p>
+
+            <div class="services-grid" style="text-align: center;">
+                <a href="sermons.html" class="en-service-card">
+                    <i class="fas fa-church" style="font-size: 2.2rem; color: #4dabf7; margin-bottom: 12px;"></i>
                     <h3>Main Service</h3>
                     <p>Sunday - 5:30 PM</p>
-                    <span style="display: inline-block; background: rgba(0,0,0,0.4); color: #ffea79; font-size: 0.75rem; padding: 2px 8px; border-radius: 6px; margin: 6px 0; border: 1px solid rgba(255,255,255,0.2);">In Arabic</span>
-                    <span style="color: #70b8ff; font-size: 0.85rem; display: block; margin-top: 6px; font-weight: bold; text-shadow: 0 1px 4px rgba(0,0,0,0.9);">
+                    <span style="display: inline-block; background: rgba(0, 0, 0, 0.45); color: #ffea79; font-size: 0.78rem; padding: 3px 10px; border-radius: 6px; margin: 6px 0; border: 1px solid rgba(255, 255, 255, 0.2);">In Arabic</span>
+                    <span style="color: #70b8ff; font-size: 0.85rem; display: block; margin-top: 6px; font-weight: 700;">
                         <i class="fas fa-arrow-right"></i> Watch sermons
                     </span>
                 </a>
 
-               <a href="bible-study.html" class="service-card">
-                    <i class="fas fa-book-open" style="font-size: 2.2rem; color: #70b8ff; margin-bottom: 12px; filter: drop-shadow(0 2px 5px rgba(0,0,0,0.8));"></i>
+                <a href="bible-study.html" class="en-service-card">
+                    <i class="fas fa-book-open" style="font-size: 2.2rem; color: #38bdf8; margin-bottom: 12px;"></i>
                     <h3>Bible Study</h3>
                     <p>Friday - 6:00 PM</p>
-                    <span style="display: inline-block; background: rgba(0,0,0,0.4); color: #ffea79; font-size: 0.75rem; padding: 2px 8px; border-radius: 6px; margin-top: 6px; border: 1px solid rgba(255,255,255,0.2);">In Arabic</span>
+                    <span style="display: inline-block; background: rgba(0, 0, 0, 0.45); color: #ffea79; font-size: 0.78rem; padding: 3px 10px; border-radius: 6px; margin-top: 6px; border: 1px solid rgba(255, 255, 255, 0.2);">In Arabic</span>
                 </a>
 
-                <a href="javascript:void(0);" onclick="openModal()" class="service-card">
-                    <i class="fas fa-users" style="font-size: 2.2rem; color: #70b8ff; margin-bottom: 12px; filter: drop-shadow(0 2px 5px rgba(0,0,0,0.8));"></i>
-                    <h3>Youth Ministry <span style="font-size: 0.8rem; color: #70b8ff;">(In English)</span></h3>
+                <a href="javascript:void(0);" onclick="openModal()" class="en-service-card">
+                    <i class="fas fa-users" style="font-size: 2.2rem; color: #a855f7; margin-bottom: 12px;"></i>
+                    <h3>Youth Ministry <span style="font-size: 0.8rem; color: #cbd5e1; font-weight: 400;">(In English)</span></h3>
                     <p>Friday - 6:00 PM</p>
+                    <span style="color: #a855f7; font-size: 0.84rem; display: block; margin-top: 6px; font-weight: 700;">
+                        <i class="fas fa-arrow-right"></i> Coming Soon
+                    </span>
                 </a>
 
-                <a href="prayer-service.html" class="service-card-link" style="text-decoration: none;">
-                    <div class="service-card">
-                        <i class="fas fa-hands-praying" style="font-size: 2.2rem; color: #70b8ff; margin-bottom: 12px; filter: drop-shadow(0 2px 5px rgba(0,0,0,0.8));"></i>
-                        <h3>Prayer Service</h3>
-                        <p style="color: #38bdf8; text-shadow: 0 2px 8px rgba(0,0,0,0.95);">Join us in spiritual fellowship and holy requests</p>
-                    </div>
+                <a href="prayer-service.html" class="en-service-card">
+                    <i class="fas fa-hands-praying" style="font-size: 2.2rem; color: #fbbf24; margin-bottom: 12px;"></i>
+                    <h3>Prayer Service</h3>
+                    <p style="color: #fbbf24; margin-top: 5px; font-size: 0.92rem; line-height: 1.55;">Join us in spiritual fellowship and holy requests</p>
                 </a>
 
-                <a href="javascript:void(0);" onclick="openModal()" class="service-card">
-                    <i class="fas fa-female" style="font-size: 2.2rem; color: #70b8ff; margin-bottom: 12px; filter: drop-shadow(0 2px 5px rgba(0,0,0,0.8));"></i>
+                <a href="javascript:void(0);" onclick="openModal()" class="en-service-card special-card">
+                    <i class="fas fa-female" style="font-size: 2.2rem; color: #f43f5e; margin-bottom: 12px;"></i>
                     <h3>Women's Ministry</h3>
                     <p>Fortnightly on Thursdays - 10:30 AM</p>
-                    <span style="display: inline-block; background: rgba(0,0,0,0.4); color: #ffea79; font-size: 0.75rem; padding: 2px 8px; border-radius: 6px; margin: 6px 0; border: 1px solid rgba(255,255,255,0.2);">In Arabic</span>
-                    <span style="color: #ffffff; display
+                    <span style="display: inline-block; background: rgba(0, 0, 0, 0.45); color: #ffea79; font-size: 0.78rem; padding: 3px 10px; border-radius: 6px; margin: 6px 0; border: 1px solid rgba(255, 255, 255, 0.2);">In Arabic</span>
+                    <span style="color: #cbd5e1; display: block; margin-top: 6px; font-size: 0.85rem; line-height: 1.5;">
+                        <i class="fas fa-map-pin" style="color: #f43f5e;"></i> Highlander Community Centre<br>
+                        141 Highlander Dr, Craigieburn VIC 3064
+                    </span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section" style="padding: 45px 20px; background: transparent;">
+        <div class="container" style="max-width: 800px; text-align: center;">
+            <h2 style="font-size: 2rem; margin-bottom: 8px; color: #ffffff; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);">Church Address & Social Media</h2>
+            <p style="color: #e5e5e5; margin-bottom: 20px; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);">Scan the QR Code to get direct directions to the church address</p>
+
+            <div style="margin: 15px 0;">
+                <img src="church address qr.jpg" alt="Church Address QR Code" class="qr-clean-img">
+                <p style="color: #d4d4d4; margin-top: 10px; font-size: 0.9rem; text-shadow: 0 2px 5px rgba(0, 0, 0, 0.9);">Point your phone camera at the code to view the location</p>
+            </div>
+
+            <div style="margin: 15px 0 25px 0;">
+                <a href="https://maps.google.com/?q=75+Interlink+Dr,+Craigieburn+VIC+3064" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; background: #28a745; color: #ffffff; padding: 11px 25px; border-radius: 30px; text-decoration: none; font-weight: 700; font-size: 0.95rem; box-shadow: 0 4px 15px rgba(40, 167, 69, 0.4);">
+                    <i class="fas fa-map-marked-alt"></i> Get Directions on Google Maps
+                </a>
+            </div>
+
+            <div style="display: flex; justify-content: center; gap: 12px; margin: 20px 0; flex-wrap: wrap;">
+                <a href="https://www.facebook.com/lifecenterarabicchurch?locale=ar_AR" target="_blank" rel="noopener noreferrer" style="background: #1877f2; color: #ffffff; padding: 8px 16px; border-radius: 8px; text-decoration: none; font-size: 0.85rem; font-weight: 700; display: inline-flex; align-items: center; gap: 6px;">
+                    <i class="fab fa-facebook-f"></i> LCAC
+                </a>
+                <a href="https://www.facebook.com/profile.php?id=61588101971469" target="_blank" rel="noopener noreferrer" style="background: #1877f2; color: #ffffff; padding: 8px 16px; border-radius: 8px; text-decoration: none; font-size: 0.85rem; font-weight: 700; display: inline-flex; align-items: center; gap: 6px;">
+                    <i class="fab fa-facebook-f"></i> Women
+                </a>
+                <a href="https://www.instagram.com/lifecenterarabicchurch/" target="_blank" rel="noopener noreferrer" style="background: #e1306c; color: #ffffff; padding: 8px 16px; border-radius: 8px; text-decoration: none; font-size: 0.85rem; font-weight: 700; display: inline-flex; align-items: center; gap: 6px;">
+                    <i class="fab fa-instagram"></i> Instagram
+                </a>
+                <a href="https://www.tiktok.com/@lifecenterarabicchurch" target="_blank" rel="noopener noreferrer" style="background: #000000; border: 1px solid #333333; color: #ffffff; padding: 8px 16px; border-radius: 8px; text-decoration: none; font-size: 0.85rem; font-weight: 700; display: inline-flex; align-items: center; gap: 6px;">
+                    <i class="fab fa-tiktok"></i> TikTok
+                </a>
+                <a href="https://www.youtube.com/@lifecenterarabicchurch" target="_blank" rel="noopener noreferrer" style="background: #ff0000; color: #ffffff; padding: 8px 16px; border-radius: 8px; text-decoration: none; font-size: 0.85rem; font-weight: 700; display: inline-flex; align-items: center; gap: 6px;">
+                    <i class="fab fa-youtube"></i> YouTube
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Back to Top Button -->
+    <a href="#top" id="backToTop" aria-label="Back to Top"><i class="fas fa-arrow-up"></i></a>
+
+    <!-- Footer -->
+    <footer style="padding: 20px
