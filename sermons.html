@@ -16,74 +16,14 @@
             background-size: cover;
             color: #fff;
             margin: 0;
-            padding: 0;
+            padding: var(--header-height) 0 0 0;
             font-family: 'Cairo', sans-serif;
             min-height: 100vh;
         }
 
-        header {
-            background: rgba(10, 10, 10, 0.92);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-            backdrop-filter: blur(12px);
-        }
-
-        .container {
-            width: 92%;
-            max-width: 1250px;
-            margin: 0 auto;
-        }
-
-        .nav-container {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 15px 20px;
-            width: 100%;
-            box-sizing: border-box;
-        }
-
-        .logo a {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            text-decoration: none;
-            color: #fff;
-            font-weight: bold;
-            font-size: 1.05rem;
-        }
-
-        .logo img {
-            height: 38px;
-            width: auto;
-            object-fit: contain;
-        }
-
-        nav ul {
-            display: flex;
-            list-style: none;
-            gap: 20px;
-            align-items: center;
-            margin: 0;
-            padding: 0;
-        }
-
-        nav ul li a {
-            color: #fff;
-            text-decoration: none;
-            font-size: 0.95rem;
-            transition: color 0.3s;
-        }
-
-        nav ul li a:hover {
-            color: #4dabf7;
-        }
-
         .sermons-hero {
             text-align: center;
-            padding: 90px 20px 30px;
+            padding: 45px 20px 25px;
         }
 
         /* أزرار التصفية السريعة */
@@ -92,7 +32,7 @@
             justify-content: center;
             gap: 12px;
             flex-wrap: wrap;
-            margin: 25px 0 40px 0;
+            margin: 25px 0 35px 0;
         }
 
         .filter-btn {
@@ -130,12 +70,12 @@
         }
 
         .sermon-card {
-            background: rgba(20, 20, 20, 0.7);
+            background: rgba(20, 20, 20, 0.75);
             backdrop-filter: blur(10px);
             border: 1px solid rgba(255, 255, 255, 0.12);
             border-radius: 16px;
             padding: 20px;
-            box-shadow: 0 12px 35px rgba(0,0,0,0.8);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.8);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
@@ -157,7 +97,7 @@
             color: #fff;
             font-size: 1.15rem;
             margin-bottom: 8px;
-            text-shadow: 0 2px 5px rgba(0,0,0,0.9);
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.9);
         }
 
         .sermon-meta {
@@ -176,7 +116,7 @@
             height: 0;
             border-radius: 12px;
             overflow: hidden;
-            box-shadow: 0 5px 20px rgba(0,0,0,0.8);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.8);
             background: #000;
             margin-bottom: 15px;
         }
@@ -204,7 +144,7 @@
             font-size: 0.9rem;
             line-height: 1.5;
             margin: 0;
-            text-shadow: 0 1px 3px rgba(0,0,0,0.9);
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
         }
 
         .share-whatsapp-btn {
@@ -230,22 +170,13 @@
             color: #fff;
             box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
         }
-
-        #menu-toggle { display: none; }
-
-        @media (max-width: 950px) {
-            #menu-toggle { display: block; background: none; border: none; color: #fff; font-size: 1.5rem; cursor: pointer; }
-            #nav-menu { display: none; position: absolute; top: 100%; right: 0; width: 100%; background: rgba(15,15,15,0.95); backdrop-filter: blur(12px); padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
-            #nav-menu.active { display: block; }
-            #nav-menu ul { flex-direction: column; gap: 15px; text-align: center; }
-        }
     </style>
 </head>
-<body>
+<body dir="rtl">
 
     <!-- الشريط العلوي -->
     <header>
-        <div class="container nav-container">
+        <div class="nav-container">
             <div class="logo">
                 <a href="ar.html">
                     <img src="chrch Logo.png" alt="شعار كنيسة مركز الحياة العربية">
@@ -253,7 +184,7 @@
                 </a>
             </div>
             
-            <button id="menu-toggle" onclick="toggleMenu()">
+            <button type="button" id="menu-toggle" aria-label="القائمة" onclick="toggleMenu()">
                 <i class="fas fa-bars"></i>
             </button>
 
@@ -265,7 +196,7 @@
                     <li><a href="bible-study.html">درس الكتاب</a></li>
                     <li><a href="prayer-service.html">خدمة الصلاة</a></li>
                     <li><a href="conference.html" style="color: #ffd43b; font-weight: bold;"><i class="fas fa-star"></i> مؤتمر مجد الرب</a></li>
-                    <li><a href="bible.pdf" target="_blank" style="color: #4dabf7; font-weight: bold;"><i class="fas fa-bible"></i> الكتاب المقدس</a></li>
+                    <li><a href="bible.pdf" target="_blank" rel="noopener noreferrer" style="color: #4dabf7; font-weight: bold;"><i class="fas fa-bible"></i> الكتاب المقدس</a></li>
                     <li><a href="en.html"><i class="fas fa-globe"></i> English</a></li>
                 </ul>
             </nav>
@@ -274,30 +205,30 @@
 
     <!-- ترويسة صفحة العظات -->
     <section class="sermons-hero">
-        <h1 style="color: #fff; font-size: 2.2rem; text-shadow: 0 2px 10px rgba(0,0,0,0.9); margin-bottom: 10px;">
+        <h1 style="color: #fff; font-size: 2.2rem; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9); margin-bottom: 10px;">
             <i class="fas fa-video" style="color: #4dabf7;"></i> أرشيف العظات والتأملات
         </h1>
-        <p style="color: #d4d4d4; font-size: 1.1rem; text-shadow: 0 2px 5px rgba(0,0,0,0.9);">
+        <p style="color: #d4d4d4; font-size: 1.1rem; text-shadow: 0 2px 5px rgba(0, 0, 0, 0.9);">
             تابع معنا أحدث العظات وكلمة الرب لبناء حياتك الروحية.
         </p>
 
         <!-- أزرار التصفية السريعة حسب الواعظ -->
         <div class="filter-container">
-            <button class="filter-btn active" onclick="filterSermons('all', this)">الكل</button>
-            <button class="filter-btn" onclick="filterSermons('عاطف', this)">د. عاطف البيرت</button>
-            <button class="filter-btn" onclick="filterSermons('غسان', this)">القس غسان توماس</button>
-            <button class="filter-btn" onclick="filterSermons('هاني', this)">القس هاني موسى</button>
-            <button class="filter-btn" onclick="filterSermons('غطاس', this)">القس هاني غطاس</button>
-            <button class="filter-btn" onclick="filterSermons('جوزيف', this)">القس جوزيف كبريال</button>
-            <button class="filter-btn" onclick="filterSermons('مروان', this)">الأخ مروان مونا</button>
+            <button type="button" class="filter-btn active" onclick="filterSermons('all', this)">الكل</button>
+            <button type="button" class="filter-btn" onclick="filterSermons('عاطف', this)">د. عاطف البيرت</button>
+            <button type="button" class="filter-btn" onclick="filterSermons('غسان', this)">القس غسان توماس</button>
+            <button type="button" class="filter-btn" onclick="filterSermons('هاني', this)">القس هاني موسى</button>
+            <button type="button" class="filter-btn" onclick="filterSermons('غطاس', this)">القس هاني غطاس</button>
+            <button type="button" class="filter-btn" onclick="filterSermons('جوزيف', this)">القس جوزيف كبريال</button>
+            <button type="button" class="filter-btn" onclick="filterSermons('مروان', this)">الأخ مروان مونا</button>
         </div>
     </section>
 
     <!-- شبكة عرض العظات -->
-    <main class="sermons-grid">
+    <main class="sermons-grid" id="sermons-grid">
 
         <!-- العظة الجديدة: الدعوة الإلهية (ق. جوزيف غبريال) -->
-        <div class="sermon-card" data-speaker="جوزيف">
+        <div class="sermon-card" data-speaker="جوزيف" data-youtube="wZTiJz9Jubk">
             <div>
                 <div class="sermon-header">
                     <h2>الدعوة الإلهية</h2>
@@ -314,13 +245,14 @@
                 <div class="sermon-summary">
                     <p><strong>ملخص العظة:</strong> إن الدعوة الإلهية تبدأ بالخلاص المجاني والانتماء لعائلة الله بالإيمان بيسوع المسيح، ثم تمتد إلى الشبع والارتواء الروحي في الشركة معه وكلمته، لتصل إلى التفويض بالسلطان ومقاومة إبليس بالخضوع والوعي والحق...</p>
                 </div>
-                <a href="https://api.whatsapp.com/send?text=%D8%B4%D8%A7%D9%87%D8%AF%20%D8%B9%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AF%D8%B9%D9%88%D8%A9%20%D8%A7%D9%84%D8%A5%D9%84%D9%87%D9%8A%D8%A9%20https://www.youtube.com/watch?v=wZTiJz9Jubk" target="_blank" class="share-whatsapp-btn">
+                <a href="https://api.whatsapp.com/send?text=%D8%B4%D8%A7%D9%87%D8%AF%20%D8%B9%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AF%D8%B9%D9%88%D8%A9%20%D8%A7%D9%84%D8%A5%D9%84%D9%87%D9%8A%D8%A9%20https://www.youtube.com/watch?v=wZTiJz9Jubk" target="_blank" rel="noopener noreferrer" class="share-whatsapp-btn">
                     <i class="fab fa-whatsapp"></i> مشاركة عبر واتساب
                 </a>
             </div>
         </div>
+
         <!-- العظة الجديدة: نعمة الله المخلصة (د. عاطف البيرت) -->
-        <div class="sermon-card" data-speaker="عاطف">
+        <div class="sermon-card" data-speaker="عاطف" data-youtube="aTWTqqeeVyw">
             <div>
                 <div class="sermon-header">
                     <h2>نعمة الله المخلصة</h2>
@@ -337,13 +269,14 @@
                 <div class="sermon-summary">
                     <p><strong>ملخص العظة:</strong> إن نعمة الله التي ظهرت بالفداء في شخص يسوع المسيح هي التي تؤدبنا لنرفض الفجور ونحيا بالتعقل والبر والتقوى في الحاضر، منتظرين مجيئه المجيد وغيورين على الأعمال الحسنة...</p>
                 </div>
-                <a href="https://api.whatsapp.com/send?text=%D8%B4%D8%A7%D9%87%D8%AF%20%D8%B9%D8%B8%D8%A9%20%D9%86%D8%B9%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20%D8%A7%D9%84%D9%85%D8%AE%D9%84%D8%B5%D8%A9%20https://www.youtube.com/watch?v=aTWTqqeeVyw" target="_blank" class="share-whatsapp-btn">
+                <a href="https://api.whatsapp.com/send?text=%D8%B4%D8%A7%D9%87%D8%AF%20%D8%B9%D8%B8%D8%A9%20%D9%86%D8%B9%D9%85%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20%D8%A7%D9%84%D9%85%D8%AE%D9%84%D8%B5%D8%A9%20https://www.youtube.com/watch?v=aTWTqqeeVyw" target="_blank" rel="noopener noreferrer" class="share-whatsapp-btn">
                     <i class="fab fa-whatsapp"></i> مشاركة عبر واتساب
                 </a>
             </div>
         </div>
+
         <!-- العظة الجديدة: متى أصبح الخطأ لا يزعجنا؟ (القس غسان توماس) -->
-        <div class="sermon-card" data-speaker="غسان">
+        <div class="sermon-card" data-speaker="غسان" data-youtube="pKi3AkbNbu4">
             <div>
                 <div class="sermon-header">
                     <h2>متى أصبح الخطأ لا يزعجنا؟</h2>
@@ -360,13 +293,14 @@
                 <div class="sermon-summary">
                     <p><strong>ملخص العظة:</strong> يبدأ الخطأ بعدم إزعاجنا حين نألفه ونبرره بدلاً من التوبة عنه، بينما يدعونا الإيمان الحقيقي ألا نكتفي بجمع المعرفة عن المسيح بل أن نعيشه واقعاً ونغير اتجاهنا عملياً بحسب كلمته...</p>
                 </div>
-                <a href="https://api.whatsapp.com/send?text=%D8%B4%D8%A7%D9%87%D8%AF%20%D8%B9%D8%B8%D8%A9%20%D9%85%D8%AA%EC%A9%20%D8%A3%D8%B5%D8%A8%D8%AD%20%D8%A7%Dلخطأ%20لا%20يزعجنا%3F%20https://www.youtube.com/watch?v=pKi3AkbNbu4" target="_blank" class="share-whatsapp-btn">
+                <a href="https://api.whatsapp.com/send?text=%D8%B4%D8%A7%D9%87%D8%AF%20%D8%B9%D8%B8%D8%A9%20%D9%85%D8%AA%D9%89%20%D8%A3%D8%B5%D8%A8%D8%AD%20%D8%A7%D9%84%D8%AE%D8%B7%D8%A3%20%D9%84%D8%A7%20%D9%8A%D8%B2%D8%B9%D8%AC%D9%86%D8%A7%3F%20https://www.youtube.com/watch?v=pKi3AkbNbu4" target="_blank" rel="noopener noreferrer" class="share-whatsapp-btn">
                     <i class="fab fa-whatsapp"></i> مشاركة عبر واتساب
                 </a>
             </div>
         </div>
+
         <!-- العظة الجديدة: ما الذي لا يقوله أهل بيتك لك؟ (القس غسان توماس) -->
-        <div class="sermon-card" data-speaker="غسان">
+        <div class="sermon-card" data-speaker="غسان" data-youtube="TCr3tMzZ5us">
             <div>
                 <div class="sermon-header">
                     <h2>ما الذي لا يقوله أهل بيتك لك؟</h2>
@@ -383,13 +317,14 @@
                 <div class="sermon-summary">
                     <p><strong>ملخص العظة:</strong> تتحقق وحدة العائلة وسلامها حين يبدأ كل فرد بتغيير نفسه بالمسيح أولاً، مانحاً أهل بيته الحضور الحقيقي والإصغاء المشبع بالأمان بدلاً من التبرير والإدانة...</p>
                 </div>
-                <a href="https://api.whatsapp.com/send?text=%D8%B4%D8%A7%D9%87%D8%AF%20%D8%B9%D8%B8%D8%A9%20%D9%85%D8%A7%20%D8%A7%D9%84%D8%B0%D9%8A%20%D9%84%D8%A7%20%D9%8A%D9%82%D9%88%D9%84%D9%87%20%D8%A3%D9%87%D9%84%20%D8%A8%D9%8A%D8%AA%D9%83%20%D9%84%D9%83%3F%20https://www.youtube.com/watch?v=TCr3tMzZ5us" target="_blank" class="share-whatsapp-btn">
+                <a href="https://api.whatsapp.com/send?text=%D8%B4%D8%A7%D9%87%D8%AF%20%D8%B9%D8%B8%D8%A9%20%D9%85%D8%A7%20%D8%A7%D9%84%D8%B0%D9%8A%20%D9%84%D8%A7%20%D9%8A%D9%82%D9%88%D9%84%D9%87%20%D8%A3%D9%87%D9%84%20%D8%A8%D9%8A%D8%AA%D9%83%20%D9%84%D9%83%3F%20https://www.youtube.com/watch?v=TCr3tMzZ5us" target="_blank" rel="noopener noreferrer" class="share-whatsapp-btn">
                     <i class="fab fa-whatsapp"></i> مشاركة عبر واتساب
                 </a>
             </div>
         </div>
+
         <!-- العظة الجديدة: الحياة التي لم نختارها ج2 (القس غسان توماس) -->
-        <div class="sermon-card" data-speaker="غسان">
+        <div class="sermon-card" data-speaker="غسان" data-youtube="jNgNUNlbwB0">
             <div>
                 <div class="sermon-header">
                     <h2>الحياة التي لم نختارها ج2</h2>
@@ -406,16 +341,17 @@
                 <div class="sermon-summary">
                     <p><strong>ملخص العظة:</strong> عندما تفاجئنا ظروف الحياة وتغير مسارنا فجأة (مثل الأزمات غير المخطط لها، المسؤوليات الثقيلة المفاجئة، أو التعب النفسي والجسدي)، فإن تعاملنا مع هذه التحديات يجب ألا يعتمد على الجهد البشري المفرط أو لوم الذات والله، بل على الاستعانة بالجماعة (الكنيسة)، تنظيم الحياة بحكمة، وتسليم الأعباء للرب الذي يعتني بنا في كل الظروف...</p>
                 </div>
-                <a href="https://api.whatsapp.com/send?text=%D8%B4%D8%A7%D9%87%D8%AF%20%D8%B9%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AD%D9%8A%D8%A7%D8%A9%20%D8%A7%D9%84%D8%AA%D9%8A%20%D9%84%D9%85%20%D9%86%D8%AE%D8%AA%D8%A7%D8%B1%D9%87%D8%A7%20%D8%AC2%20https://www.youtube.com/watch?v=jNgNUNlbwB0" target="_blank" class="share-whatsapp-btn">
+                <a href="https://api.whatsapp.com/send?text=%D8%B4%D8%A7%D9%87%D8%AF%20%D8%B9%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AD%D9%8A%D8%A7%D8%A9%20%D8%A7%D9%84%D8%AA%D9%8A%20%D9%84%D9%85%20%D9%86%D8%AE%D8%AA%D8%A7%D8%B1%D9%87%D8%A7%20%D8%AC2%20https://www.youtube.com/watch?v=jNgNUNlbwB0" target="_blank" rel="noopener noreferrer" class="share-whatsapp-btn">
                     <i class="fab fa-whatsapp"></i> مشاركة عبر واتساب
                 </a>
             </div>
         </div>
+
         <!-- العظة الجديدة: الحياة التي لم نختارها ج1 (القس غسان توماس) -->
-        <div class="sermon-card" data-speaker="غسان">
+        <div class="sermon-card" data-speaker="غسان" data-youtube="1OvxMOUwkt0">
             <div>
                 <div class="sermon-header">
-                    <h2> الحياة التي لم نختارها ج1</h2>
+                    <h2>الحياة التي لم نختارها ج1</h2>
                     <div class="sermon-meta">
                         <span><i class="fas fa-user-tie"></i> الواعظ: القس غسان توماس</span>
                         <span><i class="fas fa-calendar-alt"></i> التاريخ: 18/10/2026</span>
@@ -429,13 +365,14 @@
                 <div class="sermon-summary">
                     <p><strong>ملخص العظة:</strong> عدم ترك الأمور للظروف لتدفعنا للوراء، بل تقديم القلب، الوقت، والموارد للرب بحرية كاملة، متحررين من قيود التذمر والاضطرار، لأن كل ما نقدمه يجب أن يكون نابعاً من إدراكنا الحقيقي لمحبة الفادي...</p>
                 </div>
-                <a href="https://api.whatsapp.com/send?text=%D8%B4%D8%A7%D9%87%D8%AF%20%D8%B9%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AD%D9%8A%D8%A7%D8%A9%20%D8%A7%D9%84%D8%AA%D9%8A%20%D9%84%D9%85%20%D9%86%D8%AE%D8%AA%D8%A7%D8%B1%D9%87%D8%A7%20https://www.youtube.com/watch?v=1OvxMOUwkt0" target="_blank" class="share-whatsapp-btn">
+                <a href="https://api.whatsapp.com/send?text=%D8%B4%D8%A7%D9%87%D8%AF%20%D8%B9%D8%B8%D8%A9%20%D8%A7%D9%84%D8%AD%D9%8A%D8%A7%D8%A9%20%D8%A7%D9%84%D8%AA%D9%8A%20%D9%84%D9%85%20%D9%86%D8%AE%D8%AA%D8%A7%D8%B1%D9%87%D8%A7%20https://www.youtube.com/watch?v=1OvxMOUwkt0" target="_blank" rel="noopener noreferrer" class="share-whatsapp-btn">
                     <i class="fab fa-whatsapp"></i> مشاركة عبر واتساب
                 </a>
             </div>
         </div>
+
         <!-- العظة الجديدة: فيروس الكذب (القس هاني غطاس) -->
-        <div class="sermon-card" data-speaker="غطاس">
+        <div class="sermon-card" data-speaker="غطاس" data-youtube="ELrMvj4HvaY">
             <div>
                 <div class="sermon-header">
                     <h2>فيروس الكذب</h2>
@@ -452,14 +389,14 @@
                 <div class="sermon-summary">
                     <p><strong>ملخص العظة:</strong> تحذير المؤمنين من "فيروس الكذب" بأنواعه والتمسك بالحق والشفافية الروحية لنيل البركة والتحرر.</p>
                 </div>
-                <a href="https://api.whatsapp.com/send?text=%D8%B4%D8%A7%D9%87%D8%AF%20%D8%B9%D8%B8%D8%A9%20%D9%81%D9%8A%D8%B1%D9%88%D8%B3%20%D8%A7%D9%84%D9%83%D8%B0%D8%A8%20https://www.youtube.com/watch?v=ELrMvj4HvaY" target="_blank" class="share-whatsapp-btn">
+                <a href="https://api.whatsapp.com/send?text=%D8%B4%D8%A7%D9%87%D8%AF%20%D8%B9%D8%B8%D8%A9%20%D9%81%D9%8A%D8%B1%D9%88%D8%B3%20%D8%A7%D9%84%D9%83%D8%B0%D8%A8%20https://www.youtube.com/watch?v=ELrMvj4HvaY" target="_blank" rel="noopener noreferrer" class="share-whatsapp-btn">
                     <i class="fab fa-whatsapp"></i> مشاركة عبر واتساب
                 </a>
             </div>
         </div>
 
         <!-- العظة: الروح القدس روح الحياة والقوة (القس هاني موسى) -->
-        <div class="sermon-card" data-speaker="هاني">
+        <div class="sermon-card" data-speaker="هاني" data-youtube="qqj1bMqpvnA">
             <div>
                 <div class="sermon-header">
                     <h2>الروح القدس روح الحياة والقوة</h2>
@@ -476,14 +413,14 @@
                 <div class="sermon-summary">
                     <p><strong>ملخص العظة:</strong> التغيير الحقيقي لا يحدث بالجهد البشري، بل بفيض وامتلاء من "روح الله" الذي يحيي القلوب ويمنح القوة.</p>
                 </div>
-                <a href="https://api.whatsapp.com/send?text=%D8%B4%D8%A7%D9%87%D8%AF%20%D8%B9%D8%B8%D8%A9%20%D8%A7%D9%84%D8%B1%D9%88%D8%AD%20%D8%A7%D9%84%D9%82%D8%AF%D8%B3%20%D8%B1%D9%88%D8%AD%20%D8%A7%D9%84%D8%AD%D9%8A%D8%A7%D8%A9%20%D9%88%D8%A7%D9%84%D9%82%D9%88%D8%A9%20https://www.youtube.com/watch?v=qqj1bMqpvnA" target="_blank" class="share-whatsapp-btn">
+                <a href="https://api.whatsapp.com/send?text=%D8%B4%D8%A7%D9%87%D8%AF%20%D8%B9%D8%B8%D8%A9%20%D8%A7%D9%84%D8%B1%D9%88%D8%AD%20%D8%A7%D9%84%D9%82%D8%AF%D8%B3%20%D8%B1%D9%88%D8%AD%20%D8%A7%D9%84%D8%AD%D9%8A%D8%A7%D8%A9%20%D9%88%D8%A7%D9%84%D9%82%D9%88%D8%A9%20https://www.youtube.com/watch?v=qqj1bMqpvnA" target="_blank" rel="noopener noreferrer" class="share-whatsapp-btn">
                     <i class="fab fa-whatsapp"></i> مشاركة عبر واتساب
                 </a>
             </div>
         </div>
 
         <!-- العظة: معوقات الخطوة الأولى (الأخ مروان مونا) -->
-        <div class="sermon-card" data-speaker="مروان">
+        <div class="sermon-card" data-speaker="مروان" data-youtube="oQkganmkTn0">
             <div>
                 <div class="sermon-header">
                     <h2>معوقات الخطوة الأولى</h2>
@@ -500,14 +437,14 @@
                 <div class="sermon-summary">
                     <p><strong>ملخص العظة:</strong> دعوة لتجاوز حواجز التاريخ المحبط، وهوية العجز، والشلل الروحي نحو التسليم الكامل للرب.</p>
                 </div>
-                <a href="https://api.whatsapp.com/send?text=%D8%B4%D8%A7%D9%87%D8%AF%20%D8%B9%D8%B8%D8%A9%20%D9%85%D8%B9%D9%88%D9%82%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AE%D8%B7%D9%88%D8%A9%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%D9%89%20https://www.youtube.com/watch?v=oQkganmkTn0" target="_blank" class="share-whatsapp-btn">
+                <a href="https://api.whatsapp.com/send?text=%D8%B4%D8%A7%D9%87%D8%AF%20%D8%B9%D8%B8%D8%A9%20%D9%85%D8%B9%D9%88%D9%82%D8%A7%D8%AA%20%D8%A7%D9%84%D8%AE%D8%B7%D9%88%D8%A9%20%D8%A7%D9%84%D8%A3%D9%88%D9%84%D9%89%20https://www.youtube.com/watch?v=oQkganmkTn0" target="_blank" rel="noopener noreferrer" class="share-whatsapp-btn">
                     <i class="fab fa-whatsapp"></i> مشاركة عبر واتساب
                 </a>
             </div>
         </div>
 
         <!-- العظة: الإيمان العامل، عندما لا يسير الطريق كما توقعت (القس غسان توماس) -->
-        <div class="sermon-card" data-speaker="غسان">
+        <div class="sermon-card" data-speaker="غسان" data-youtube="hMIf_0g3WEk">
             <div>
                 <div class="sermon-header">
                     <h2>الإيمان العامل، عندما لا يسير الطريق كما توقعت</h2>
@@ -524,14 +461,14 @@
                 <div class="sermon-summary">
                     <p><strong>ملخص العظة:</strong> الإيمان العامل يبدأ عندما يغلق الله بابًا، ويغيّر الطريق، ويطلب منك أن تثق به رغم عدم الفهم.</p>
                 </div>
-                <a href="https://api.whatsapp.com/send?text=%D8%B4%D8%A7%D9%87%D8%AF%20%D8%B9%D8%B8%D8%A9%20%D8%A7%D9%84%D8%A5%D9%8A%D9%85%D8%A7%D9%86%20%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D9%84%20https://www.youtube.com/watch?v=hMIf_0g3WEk" target="_blank" class="share-whatsapp-btn">
+                <a href="https://api.whatsapp.com/send?text=%D8%B4%D8%A7%D9%87%D8%AF%20%D8%B9%D8%B8%D8%A9%20%D8%A7%D9%84%D8%A5%D9%8A%D9%85%D8%A7%D9%86%20%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D9%84%20https://www.youtube.com/watch?v=hMIf_0g3WEk" target="_blank" rel="noopener noreferrer" class="share-whatsapp-btn">
                     <i class="fab fa-whatsapp"></i> مشاركة عبر واتساب
                 </a>
             </div>
         </div>
 
         <!-- العظة: الإيمان العامل، عندما يتحول ما في القلب إلى خطوة (القس غسان توماس) -->
-        <div class="sermon-card" data-speaker="غسان">
+        <div class="sermon-card" data-speaker="غسان" data-youtube="MeawFA2Z1fA">
             <div>
                 <div class="sermon-header">
                     <h2>الإيمان العامل، عندما يتحول ما في القلب إلى خطوة</h2>
@@ -548,14 +485,14 @@
                 <div class="sermon-summary">
                     <p><strong>ملخص العظة:</strong> لا تؤجل الطاعة إلى أن يختفي الخوف؛ ابدأ بما لديك، وخذ الخطوة التي يضعها الله أمامك.</p>
                 </div>
-                <a href="https://api.whatsapp.com/send?text=%D8%B4%D8%A7%D9%87%D8%AF%20%D8%B9%D8%B8%D8%A9%20%D8%A7%D9%84%D8%A5%D9%8A%D9%85%D8%A7%D9%86%20%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D9%84%20https://www.youtube.com/watch?v=MeawFA2Z1fA" target="_blank" class="share-whatsapp-btn">
+                <a href="https://api.whatsapp.com/send?text=%D8%B4%D8%A7%D9%87%D8%AF%20%D8%B9%D8%B8%D8%A9%20%D8%A7%D9%84%D8%A5%D9%8A%D9%85%D8%A7%D9%86%20%D8%A7%D9%84%D8%B9%D8%A7%D9%85%D9%84%20https://www.youtube.com/watch?v=MeawFA2Z1fA" target="_blank" rel="noopener noreferrer" class="share-whatsapp-btn">
                     <i class="fab fa-whatsapp"></i> مشاركة عبر واتساب
                 </a>
             </div>
         </div>
 
         <!-- العظة: ما في يد الأب وما في يد الآب (القس غسان توماس) -->
-        <div class="sermon-card" data-speaker="غسان">
+        <div class="sermon-card" data-speaker="غسان" data-youtube="Llp2z6RFx4Y">
             <div>
                 <div class="sermon-header">
                     <h2>ما في يد الأب وما في يد الآب</h2>
@@ -572,14 +509,14 @@
                 <div class="sermon-summary">
                     <p><strong>ملخص العظة:</strong> الإيمان هو الثقة بالله، وطاعته فيما وضعه بين أيدينا، وترك ما لا نستطيع التحكم به بين يديه.</p>
                 </div>
-                <a href="https://api.whatsapp.com/send?text=%D8%B4%D8%A7%D9%87%D8%AF%20%D8%B9%D8%B8%D8%A9%20%D9%85%D8%A7%20%D9%81%D9%8A%20%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A3%D8%A8%20https://www.youtube.com/watch?v=Llp2z6RFx4Y" target="_blank" class="share-whatsapp-btn">
+                <a href="https://api.whatsapp.com/send?text=%D8%B4%D8%A7%D9%87%D8%AF%20%D8%B9%D8%B8%D8%A9%20%D9%85%D8%A7%20%D9%81%D9%8A%20%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A3%D8%A8%20https://www.youtube.com/watch?v=Llp2z6RFx4Y" target="_blank" rel="noopener noreferrer" class="share-whatsapp-btn">
                     <i class="fab fa-whatsapp"></i> مشاركة عبر واتساب
                 </a>
             </div>
         </div>
 
         <!-- العظة: إيمان يواجه الظروف (القس غسان توماس) -->
-        <div class="sermon-card" data-speaker="غسان">
+        <div class="sermon-card" data-speaker="غسان" data-youtube="byV6LXqoQow">
             <div>
                 <div class="sermon-header">
                     <h2>إيمان يواجه الظروف</h2>
@@ -596,14 +533,14 @@
                 <div class="sermon-summary">
                     <p><strong>ملخص العظة:</strong> الإيمان الحقيقي يجعل صوت الله وكلمته أعلى من صوت الخوف والواقع والظروف الصعبة.</p>
                 </div>
-                <a href="https://api.whatsapp.com/send?text=%D8%B4%D8%A7%D9%87%D8%AF%20%D8%B9%D8%B8%D8%A9%20%D8%A5%D9%8A%D9%85%D8%A7%D9%86%20%D9%8A%D9%88%D8%A7%D8%AC%D9%87%20%D8%A7%D9%84%D8%B8%D8%B1%D9%88%D9%81%20https://www.youtube.com/watch?v=byV6LXqoQow" target="_blank" class="share-whatsapp-btn">
+                <a href="https://api.whatsapp.com/send?text=%D8%B4%D8%A7%D9%87%D8%AF%20%D8%B9%D8%B8%D8%A9%20%D8%A5%D9%8A%D9%85%D8%A7%D9%86%20%D9%8A%D9%88%D8%A7%D8%AC%D9%87%20%D8%A7%D9%84%D8%B8%D8%B1%D9%88%D9%81%20https://www.youtube.com/watch?v=byV6LXqoQow" target="_blank" rel="noopener noreferrer" class="share-whatsapp-btn">
                     <i class="fab fa-whatsapp"></i> مشاركة عبر واتساب
                 </a>
             </div>
         </div>
 
         <!-- العظة: محبة الله غير المحدودة (القس جوزيف كبريال) -->
-        <div class="sermon-card" data-speaker="جوزيف">
+        <div class="sermon-card" data-speaker="جوزيف" data-youtube="4WzCT-SITd4">
             <div>
                 <div class="sermon-header">
                     <h2>محبة الله غير المحدودة</h2>
@@ -620,14 +557,14 @@
                 <div class="sermon-summary">
                     <p><strong>ملخص العظة:</strong> الإيمان المسيحي علاقة حقيقية مع الله تظهر في العبادة، والسلوك، والطاعة والمصالحة المستمرة.</p>
                 </div>
-                <a href="https://api.whatsapp.com/send?text=%D8%B4%D8%A7%D9%87%D8%AF%20%D8%B9%D8%B8%D8%A9%20%D9%85%D8%AD%D8%A8%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20https://www.youtube.com/watch?v=4WzCT-SITd4" target="_blank" class="share-whatsapp-btn">
+                <a href="https://api.whatsapp.com/send?text=%D8%B4%D8%A7%D9%87%D8%AF%20%D8%B9%D8%B8%D8%A9%20%D9%85%D8%AD%D8%A8%D8%A9%20%D8%A7%D9%84%D9%84%D9%87%20https://www.youtube.com/watch?v=4WzCT-SITd4" target="_blank" rel="noopener noreferrer" class="share-whatsapp-btn">
                     <i class="fab fa-whatsapp"></i> مشاركة عبر واتساب
                 </a>
             </div>
         </div>
 
         <!-- العظة: إيمان يواجه الواقع (القس غسان توماس) -->
-        <div class="sermon-card" data-speaker="غسان">
+        <div class="sermon-card" data-speaker="غسان" data-youtube="NNdv6fthKQ4">
             <div>
                 <div class="sermon-header">
                     <h2>إيمان يواجه الواقع</h2>
@@ -644,7 +581,7 @@
                 <div class="sermon-summary">
                     <p><strong>ملخص العظة:</strong> الإيمان الحقيقي لا ينكر الواقع، لكنه يرفض أن يعتبر الواقع هو الكلمة الأخيرة؛ الله أكبر من كل الظروف.</p>
                 </div>
-                <a href="https://api.whatsapp.com/send?text=%D8%B4%D8%A7%D9%87%D8%AF%20%D8%B9%D8%B8%D8%A9%20%D8%A5%D9%8A%D9%85%D8%A7%D9%86%20%D9%8A%D9%88%D8%A7%D8%AC%D9%87%20%D8%A7%D9%84%D9%88%D8%A7%D9%82%D8%B9%20https://www.youtube.com/watch?v=NNdv6fthKQ4" target="_blank" class="share-whatsapp-btn">
+                <a href="https://api.whatsapp.com/send?text=%D8%B4%D8%A7%D9%87%D8%AF%20%D8%B9%D8%B8%D8%A9%20%D8%A5%D9%8A%D9%85%D8%A7%D9%86%20%D9%8A%D9%88%D8%A7%D8%AC%D9%87%20%D8%A7%D9%84%D9%88%D8%A7%D9%82%D8%B9%20https://www.youtube.com/watch?v=NNdv6fthKQ4" target="_blank" rel="noopener noreferrer" class="share-whatsapp-btn">
                     <i class="fab fa-whatsapp"></i> مشاركة عبر واتساب
                 </a>
             </div>
@@ -652,20 +589,172 @@
 
     </main>
 
-    <!-- السكريبتات للتفاعل وتصفية العظات -->
+    <!-- السكريبتات للتفاعل وتصفية العظات وجلب العظات الجديدة من _sermons -->
     <script>
+        const GITHUB_REPO = "LCAC-church-au/LCAC-church";
+        const GITHUB_BRANCH = "main";
+        const SERMONS_FOLDER = "_sermons";
+
         function toggleMenu() {
             const menu = document.getElementById('nav-menu');
-            menu.classList.toggle('active');
+            if (menu) {
+                menu.classList.toggle('active');
+            }
         }
 
-        // دالة تصفية العظات حسب اسم الواعظ
+        function detectSpeakerKey(speakerName) {
+            const text = (speakerName || "").toLowerCase();
+            if (text.includes("عاطف")) return "عاطف";
+            if (text.includes("غسان")) return "غسان";
+            if (text.includes("غطاس")) return "غطاس";
+            if (text.includes("هاني")) return "هاني";
+            if (text.includes("جوزيف") || text.includes("كبريال") || text.includes("غبريال")) return "جوزيف";
+            if (text.includes("مروان")) return "مروان";
+            return speakerName || "other";
+        }
+
+        function extractYouTubeId(rawValue) {
+            if (!rawValue) return "";
+            const val = rawValue.trim();
+            const watchMatch = val.match(/[?&]v=([a-zA-Z0-9_-]{6,})/);
+            if (watchMatch && watchMatch[1]) return watchMatch[1];
+            const shortMatch = val.match(/youtu\.be\/([a-zA-Z0-9_-]{6,})/);
+            if (shortMatch && shortMatch[1]) return shortMatch[1];
+            const embedMatch = val.match(/youtube\.com\/embed\/([a-zA-Z0-9_-]{6,})/);
+            if (embedMatch && embedMatch[1]) return embedMatch[1];
+            return val.split(/[?&/]/)[0];
+        }
+
+        function parseFrontmatter(markdownText) {
+            const match = markdownText.match(/^---\s*\r?\n([\s\S]*?)\r?\n---/);
+            if (!match) return null;
+            const data = {};
+            const lines = match[1].split(/\r?\n/);
+            let currentKey = null;
+
+            lines.forEach(line => {
+                const keyValueMatch = line.match(/^([a-zA-Z0-9_]+)\s*:\s*(.*)$/);
+                if (keyValueMatch) {
+                    currentKey = keyValueMatch[1];
+                    let val = keyValueMatch[2].trim();
+                    if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'"))) {
+                        val = val.slice(1, -1);
+                    }
+                    data[currentKey] = val;
+                } else if (currentKey && (line.startsWith("  ") || line.startsWith("\t"))) {
+                    data[currentKey] = (data[currentKey] ? data[currentKey] + " " : "") + line.trim();
+                }
+            });
+            return data;
+        }
+
+        function escapeHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;");
+        }
+
+        function createDynamicSermonCard(sermon) {
+            const ytId = extractYouTubeId(sermon.youtube_id);
+            const speakerKey = detectSpeakerKey(sermon.speaker);
+            const titleSafe = escapeHtml(sermon.title || "عظة الكنيسة");
+            const speakerSafe = escapeHtml(sermon.speaker || "خادم الكلمة");
+            const dateSafe = escapeHtml(sermon.date || "");
+            const summarySafe = escapeHtml(sermon.summary || "");
+            const watchUrl = ytId ? `https://www.youtube.com/watch?v=${encodeURIComponent(ytId)}` : "";
+            const whatsappText = encodeURIComponent(`شاهد عظة ${sermon.title || ""} ${watchUrl}`.trim());
+
+            const card = document.createElement("div");
+            card.className = "sermon-card";
+            card.setAttribute("data-speaker", speakerKey);
+            card.setAttribute("data-dynamic", "true");
+            if (ytId) card.setAttribute("data-youtube", ytId);
+
+            const videoHtml = ytId
+                ? `<div class="sermon-video-wrapper">
+                       <iframe src="https://www.youtube.com/embed/${encodeURIComponent(ytId)}" title="${titleSafe}" allowfullscreen></iframe>
+                   </div>`
+                : "";
+
+            card.innerHTML = `
+                <div>
+                    <div class="sermon-header">
+                        <h2>${titleSafe}</h2>
+                        <div class="sermon-meta">
+                            <span><i class="fas fa-user-tie"></i> الواعظ: ${speakerSafe}</span>
+                            ${dateSafe ? `<span><i class="fas fa-calendar-alt"></i> التاريخ: ${dateSafe}</span>` : ""}
+                        </div>
+                    </div>
+                    ${videoHtml}
+                </div>
+                <div>
+                    ${summarySafe ? `<div class="sermon-summary"><p><strong>ملخص العظة:</strong> ${summarySafe}</p></div>` : ""}
+                    <a href="https://api.whatsapp.com/send?text=${whatsappText}" target="_blank" rel="noopener noreferrer" class="share-whatsapp-btn">
+                        <i class="fab fa-whatsapp"></i> مشاركة عبر واتساب
+                    </a>
+                </div>
+            `;
+            return card;
+        }
+
+        async function loadCmsSermons() {
+            const grid = document.getElementById("sermons-grid");
+            if (!grid) return;
+
+            const existingIds = new Set();
+            grid.querySelectorAll(".sermon-card[data-youtube]").forEach(el => {
+                const id = el.getAttribute("data-youtube");
+                if (id) existingIds.add(id);
+            });
+
+            try {
+                const apiUrl = `https://api.github.com/repos/${GITHUB_REPO}/contents/${SERMONS_FOLDER}?ref=${GITHUB_BRANCH}`;
+                const res = await fetch(apiUrl);
+                if (!res.ok) return;
+
+                const files = await res.json();
+                if (!Array.isArray(files)) return;
+
+                const mdFiles = files
+                    .filter(f => f && f.type === "file" && /\.(md|markdown)$/i.test(f.name) && f.download_url)
+                    .sort((a, b) => b.name.localeCompare(a.name));
+
+                const fragment = document.createDocumentFragment();
+                for (const file of mdFiles) {
+                    try {
+                        const rawRes = await fetch(file.download_url);
+                        if (!rawRes.ok) continue;
+                        const content = await rawRes.text();
+                        const meta = parseFrontmatter(content);
+                        if (!meta || !meta.title) continue;
+                        if (meta.language && meta.language !== "ar") continue;
+
+                        const ytId = extractYouTubeId(meta.youtube_id);
+                        if (ytId && existingIds.has(ytId)) continue;
+                        if (ytId) existingIds.add(ytId);
+
+                        fragment.appendChild(createDynamicSermonCard(meta));
+                    } catch (_) {
+                        // تجاهل أي ملف غير مكتمل دون تعطيل بقية العظات
+                    }
+                }
+
+                if (fragment.childNodes.length > 0) {
+                    grid.insertBefore(fragment, grid.firstChild);
+                }
+            } catch (_) {
+                // الاحتفاظ بالعظات الموجودة في الصفحة عند عدم توفر اتصال بـ GitHub API
+            }
+        }
+
         function filterSermons(speakerKey, btn) {
             const cards = document.querySelectorAll('.sermon-card');
             const buttons = document.querySelectorAll('.filter-btn');
 
             buttons.forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
+            if (btn) btn.classList.add('active');
 
             cards.forEach(card => {
                 if (speakerKey === 'all' || card.getAttribute('data-speaker') === speakerKey) {
@@ -675,6 +764,8 @@
                 }
             });
         }
+
+        document.addEventListener("DOMContentLoaded", loadCmsSermons);
     </script>
 </body>
 </html>
