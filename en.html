@@ -21,7 +21,7 @@
             font-family: 'Cairo', sans-serif;
             color: #ffffff;
             background: transparent !important;
-            padding-top: var(--header-height);
+            padding-top: var(--header-height, 75px);
         }
 
         /* Background Slideshow */
@@ -370,6 +370,54 @@
             transform: scale(1.08);
         }
 
+        /* Mobile Dropdown Menu Guaranteed Visibility */
+        @media (max-width: 1024px) {
+            #menu-toggle {
+                display: inline-flex !important;
+            }
+
+            #nav-menu {
+                display: none !important;
+                position: fixed !important;
+                top: 75px !important;
+                left: 0 !important;
+                right: 0 !important;
+                width: 100% !important;
+                max-height: calc(100vh - 75px) !important;
+                overflow-y: auto !important;
+                background: rgba(14, 14, 14, 0.98) !important;
+                backdrop-filter: blur(12px);
+                -webkit-backdrop-filter: blur(12px);
+                border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+                padding: 18px 20px 24px 20px !important;
+                box-shadow: 0 12px 30px rgba(0, 0, 0, 0.85);
+                z-index: 1050 !important;
+            }
+
+            #nav-menu.active {
+                display: block !important;
+            }
+
+            #nav-menu.active ul {
+                display: flex !important;
+                flex-direction: column !important;
+                gap: 14px !important;
+                align-items: stretch !important;
+                text-align: center !important;
+            }
+
+            #nav-menu.active ul li {
+                width: 100% !important;
+            }
+
+            #nav-menu.active ul li a {
+                width: 100% !important;
+                justify-content: center !important;
+                padding: 8px 12px !important;
+                font-size: 1rem !important;
+            }
+        }
+
         @media (max-width: 600px) {
             .en-hero-title {
                 font-size: 1.85rem;
@@ -418,7 +466,7 @@
                 </a>
             </div>
 
-            <button type="button" id="menu-toggle" aria-label="Menu" onclick="toggleMenu()">
+            <button type="button" id="menu-toggle" aria-label="Menu" aria-expanded="false" onclick="toggleMenu()">
                 <i class="fas fa-bars"></i>
             </button>
 
@@ -575,4 +623,67 @@
     <a href="#top" id="backToTop" aria-label="Back to Top"><i class="fas fa-arrow-up"></i></a>
 
     <!-- Footer -->
-    <footer style="padding: 20px
+    <footer style="padding: 20px 0; text-align: center; background: transparent; border-top: 1px solid rgba(255, 255, 255, 0.05);">
+        <div class="container">
+            <p style="color: #ffffff; font-size: 0.88rem; margin: 0; text-shadow: 0 2px 5px rgba(0, 0, 0, 0.8);">&copy; 2026 Life Center Arabic Church (LCAC). All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Interactive Scripts -->
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('nav-menu');
+            const toggleBtn = document.getElementById('menu-toggle');
+            if (menu) {
+                const isOpen = menu.classList.toggle('active');
+                if (toggleBtn) {
+                    toggleBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                }
+            }
+        }
+
+        function openModal() {
+            const modal = document.getElementById('under-construction-modal');
+            if (modal) {
+                modal.classList.add('open');
+            }
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('under-construction-modal');
+            if (modal) {
+                modal.classList.remove('open');
+            }
+        }
+
+        function handleBackdropClick(event) {
+            if (event.target.id === 'under-construction-modal') {
+                closeModal();
+            }
+        }
+
+        document.querySelectorAll('#nav-menu a').forEach(function(link) {
+            link.addEventListener('click', function() {
+                const menu = document.getElementById('nav-menu');
+                const toggleBtn = document.getElementById('menu-toggle');
+                if (menu) {
+                    menu.classList.remove('active');
+                }
+                if (toggleBtn) {
+                    toggleBtn.setAttribute('aria-expanded', 'false');
+                }
+            });
+        });
+
+        window.addEventListener('scroll', function() {
+            const backBtn = document.getElementById('backToTop');
+            if (!backBtn) return;
+            if (window.scrollY > 300) {
+                backBtn.classList.add('show');
+            } else {
+                backBtn.classList.remove('show');
+            }
+        });
+    </script>
+</body>
+</html>
